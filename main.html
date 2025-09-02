@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGL 2D Scene with Animations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #1a237e, #283593);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-weight: 300;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .canvas-container {
+            width: 600px;
+            height: 600px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        canvas {
+            display: block;
+            background: #0c0e2a;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background: #283593;
+            transform: translateY(-2px);
+        }
+        
+        button.active {
+            background: #5c6bc0;
+            box-shadow: 0 0 10px rgba(92, 107, 192, 0.7);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin-top: 20px;
+        }
+        
+        .instructions h2 {
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .instructions ul {
+            text-align: left;
+            margin-left: 20px;
+            opacity: 0.9;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        .credit {
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 850px) {
+            .canvas-container {
+                width: 95%;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>WebGL 2D Scene with Animations</h1>
+    </header>
+    
+    <div class="canvas-container">
+        <canvas id="glCanvas"></canvas>
+    </div>
+    
+    <div class="controls">
+        <button id="pointsBtn">Points Rendering</button>
+        <button id="wireframeBtn">Wireframe Mode</button>
+        <button id="solidBtn" class="active">Solid Mode</button>
+    </div>
+    
+    <div class="instructions">
+        <h2>Scene Elements:</h2>
+        <ul>
+            <li>House made of squares and triangles</li>
+            <li>Windmill with rotating blades (triangles and circle)</li>
+            <li>Moving boat (triangles and square)</li>
+            <li>Sun and moon (circles)</li>
+            <li>River and landscape (squares and triangles)</li>
+        </ul>
+        <p><strong>Animations:</strong> Windmill blades rotate, boat moves back and forth, moon moves across the sky</p>
+    </div>
+    
+    <!-- Include glMatrix library -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"></script>
+    
+    <script type="text/javascript" src="main.js">    </script>
+</body>
+</html>
